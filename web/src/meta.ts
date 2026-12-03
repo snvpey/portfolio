@@ -23,7 +23,7 @@ export function useMeta() {
     const seg = rest.split('/')[1] as Page | 'legal' | undefined
     const page = seg && (PAGES as readonly string[]).includes(seg) ? t.nav[seg as Page] : seg === 'legal' ? t.legal.title : null
     const title = page ? `${page} · Alexis Hummel` : `Alexis Hummel · ${t.meta.roleV}`
-    const desc = t.tagline
+    const desc = t.lede
     document.title = title
     setMeta('name', 'description', desc)
     setMeta('property', 'og:title', title)
