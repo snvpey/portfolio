@@ -354,3 +354,53 @@ export const passions: { title: L; body: L }[] = [
     body: l('Ambassadeur UNICEF de mon lycée à Munich.', 'UNICEF-Botschafter meiner Schule in München.', 'UNICEF ambassador at my high school in Munich.'),
   },
 ]
+
+// Countries by ISO 3166 numeric id (world-atlas). full = main official language, partial = co-official or widely used.
+export type Language = {
+  code: 'fr' | 'de' | 'en' | 'el'
+  name: L
+  level: L
+  speakers: number // millions, all speakers
+  focus: [number, number] // [lon, lat] the globe turns to
+  full: string[]
+  partial: string[]
+}
+export const SPEAKERS_SOURCE = 'Ethnologue 2026'
+export const languages: Language[] = [
+  {
+    code: 'fr',
+    name: l('Français', 'Französisch', 'French'),
+    level: l('C2, langue de mes études et de mon travail', 'C2, Sprache meines Studiums und meiner Arbeit', 'C2, the language I study and work in'),
+    speakers: 334,
+    focus: [2, 30],
+    full: ['250', '492', '180', '686', '384', '466', '562', '854', '324', '204', '768', '266', '178'],
+    partial: ['056', '756', '124', '442', '120', '450', '148', '332', '646', '108', '262', '140', '504', '012', '788', '422', '548', '174', '226', '478'],
+  },
+  {
+    code: 'de',
+    name: l('Allemand', 'Deutsch', 'German'),
+    level: l('C1, DSD II. Quinze ans à Munich', 'C1, DSD II. Fünfzehn Jahre in München', 'C1, DSD II. Fifteen years in Munich'),
+    speakers: 133,
+    focus: [10, 48],
+    full: ['276', '040', '438'],
+    partial: ['756', '442', '056'],
+  },
+  {
+    code: 'en',
+    name: l('Anglais', 'Englisch', 'English'),
+    level: l('C1, Cambridge 193', 'C1, Cambridge 193', 'C1, Cambridge 193'),
+    speakers: 1493,
+    focus: [-40, 35],
+    full: ['840', '826', '372', '036', '554', '388', '430', '084', '328', '044', '780'],
+    partial: ['124', '356', '710', '566', '404', '288', '608', '586', '702', '470', '800', '834', '894', '716', '072', '516', '120', '646', '694', '598', '242', '454', '729', '728'],
+  },
+  {
+    code: 'el',
+    name: l('Grec', 'Griechisch', 'Greek'),
+    level: l('Langue maternelle', 'Muttersprache', 'Native language'),
+    speakers: 13,
+    focus: [24, 37],
+    full: ['300'],
+    partial: ['196'],
+  },
+]
