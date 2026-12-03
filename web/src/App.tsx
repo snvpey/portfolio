@@ -4,7 +4,12 @@ import Nav from './components/Nav'
 import Warp from './components/Warp'
 import Home from './pages/Home'
 import Placeholder from './pages/Placeholder'
-import { PAGES, isLang, preferredLang, useT } from './i18n'
+import Projects from './pages/Projects'
+import Skills from './pages/Skills'
+import Contact from './pages/Contact'
+import Engagements from './pages/Engagements'
+import NotFound from './pages/NotFound'
+import { isLang, preferredLang, useT } from './i18n'
 
 const YEAR = new Date().getFullYear()
 
@@ -43,10 +48,14 @@ export default function App() {
       <Route path="/" element={<Navigate to={`/${preferredLang()}`} replace />} />
       <Route path="/:lang" element={<Layout />}>
         <Route index element={<Home />} />
-        {PAGES.map((p) => (
+        <Route path="projects" element={<Projects />} />
+        <Route path="skills" element={<Skills />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="engagements" element={<Engagements />} />
+        {(['languages', 'perso'] as const).map((p) => (
           <Route key={p} path={p} element={<Placeholder page={p} />} />
         ))}
-        <Route path="*" element={<Navigate to="." replace />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )
