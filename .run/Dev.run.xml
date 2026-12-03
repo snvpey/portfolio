@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Dev (API + Web)" type="CompoundRunConfigurationType">
+    <toRun name="API (Go dev server :8080)" type="GoApplicationRunConfiguration" />
+    <toRun name="Web (Vite dev :5173)" type="js.build_tools.npm" />
+    <method v="2" />
+  </configuration>
+</component>

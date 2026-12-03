@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="API (Go dev server :8080)" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="portfolio" />
+    <working_directory value="$PROJECT_DIR$" />
+    <kind value="PACKAGE" />
+    <package value="github.com/snvpey/portfolio/cmd/dev" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/cmd/dev/main.go" />
+    <method v="2" />
+  </configuration>
+</component>

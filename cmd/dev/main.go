@@ -1,0 +1,16 @@
+// Local dev server: mounts the Vercel Function handlers on :8080 so the API runs without `vercel dev`.
+package main
+
+import (
+	"log"
+	"net/http"
+
+	handler "github.com/snvpey/portfolio/api"
+)
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/health", handler.Health)
+	log.Println("API on http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", mux))
+}
