@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound'
 import Perso from './pages/Perso'
 import Article from './pages/Article'
 import Legal from './pages/Legal'
+import Cv from './pages/Cv'
 import { useMeta } from './meta'
 
 const Languages = lazy(() => import('./pages/Languages'))
@@ -54,6 +55,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to={`/${preferredLang()}`} replace />} />
+      <Route path="/:lang/cv" element={<Cv />} />
       <Route path="/:lang" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="projects" element={<Projects />} />

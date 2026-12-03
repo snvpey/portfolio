@@ -46,8 +46,7 @@ export default function Home() {
             <Link to={`/${lang}/contact`} className="btn btn--primary label">
               {t.ctaContact} <ArrowRight />
             </Link>
-            {/* shortcut: CV generator not built yet (PORT-31..33), button points to the skills page */}
-            <Link to={`/${lang}/skills`} className="btn label">
+            <Link to={`/${lang}/cv`} className="btn label">
               {t.ctaCv} <Download />
             </Link>
           </motion.div>
