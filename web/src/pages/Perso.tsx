@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import PageHead from '../components/PageHead'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
-import { SHOW_POLITICS, excerpt, forLang, useFeed, type Post, type Tag } from '../feed'
+import { excerpt, forLang, useFeed, type Post, type Tag } from '../feed'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 type Filter = Tag | 'all'
@@ -14,6 +15,7 @@ export default function Perso() {
   const lang = useLang()
   const pp = t.persoPage
   const { posts, error } = useFeed()
+  const SHOW_POLITICS = useContent().settings.showPolitics
   const [filter, setFilter] = useState<Filter>('all')
   const filters: Filter[] = ['all', 'culture', 'pensees', ...(SHOW_POLITICS ? (['politique'] as const) : [])]
   const visible = posts && forLang(posts, lang).filter((p) => (SHOW_POLITICS || p.tag !== 'politique') && (filter === 'all' || p.tag === filter))

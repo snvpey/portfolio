@@ -2,13 +2,15 @@ import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import Globe from '../components/Globe'
 import PageHead from '../components/PageHead'
-import { languages, SPEAKERS_SOURCE, type Language } from '../content'
+import { SPEAKERS_SOURCE, type Language } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 type Pick = Language['code'] | 'all'
 const spring = { type: 'spring', visualDuration: 0.45, bounce: 0.12 } as const
 
 export default function Languages() {
+  const { languages } = useContent()
   const t = useT()
   const lang = useLang()
   const lp = t.languagesPage
@@ -21,7 +23,7 @@ export default function Languages() {
     const partial = new Set(chosen.flatMap((x) => x.partial).filter((id) => !full.has(id)))
     const focus: [number, number] = pick === 'all' ? [5, 40] : chosen[0].focus
     return { full, partial, focus }
-  }, [pick])
+  }, [pick, languages])
 
   return (
     <main className="page">

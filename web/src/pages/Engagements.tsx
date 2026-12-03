@@ -2,13 +2,14 @@ import { Link } from 'react-router'
 import { motion } from 'motion/react'
 import PageHead from '../components/PageHead'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
-import { causes, passions } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const rise = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } } }
 
 export default function Engagements() {
+  const { causes, passions } = useContent()
   const t = useT()
   const lang = useLang()
   const e = t.engagementsPage

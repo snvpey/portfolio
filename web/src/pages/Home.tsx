@@ -4,7 +4,7 @@ import BackgroundPaths from '../components/BackgroundPaths'
 import ParticleOrb from '../components/ParticleOrb'
 import Typewriter from '../components/Typewriter'
 import { ArrowRight, Download } from '../components/Icons'
-import { projects } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 const MotionLink = motion.create(Link)
@@ -24,6 +24,7 @@ const Orbit = ({ seed }: { seed: number }) => (
 )
 
 export default function Home() {
+  const { projects } = useContent()
   const t = useT()
   const lang = useLang()
   const [big, ...side] = projects.filter((p) => p.featured)

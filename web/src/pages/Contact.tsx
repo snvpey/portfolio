@@ -3,12 +3,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import CopyButton from '../components/CopyButton'
 import PageHead from '../components/PageHead'
 import { ArrowRight, ArrowUpRight, Check } from '../components/Icons'
-import { EMAIL, socials } from '../content'
+import { EMAIL } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export default function Contact() {
+  const { socials } = useContent()
   const t = useT()
   const lang = useLang()
   const c = t.contactPage

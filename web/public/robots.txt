@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /fr/admin
+Disallow: /de/admin
+Disallow: /en/admin

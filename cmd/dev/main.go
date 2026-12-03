@@ -13,6 +13,8 @@ func main() {
 	mux.HandleFunc("/api/health", handler.Health)
 	mux.HandleFunc("/api/contact", handler.Contact)
 	mux.HandleFunc("/api/substack", handler.Substack)
+	mux.HandleFunc("/api/auth", handler.Auth)
+	mux.HandleFunc("/api/content", handler.Content)
 	log.Println("API on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }
