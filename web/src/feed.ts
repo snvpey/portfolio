@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Lang } from './i18n'
+import { useContent } from './store'
 
 export type Tag = 'culture' | 'pensees' | 'politique'
 export type PostKind = 'article' | 'note' | 'event' | 'reco' | 'critique'
@@ -18,12 +19,8 @@ export type Post = {
   link?: string
 }
 
-// shortcut: admin settings come with the API (PORT-16). Politics shown until the toggle exists.
-export const SHOW_POLITICS = true
 // shortcut: Substack imports get one default tag until the admin can retag them (PORT-27/29).
 const SUBSTACK_TAG: Tag = 'pensees'
-// Posts written on the site itself (admin, later). Empty until Alexis publishes.
-const localPosts: Post[] = []
 
 export const TRUNCATE = 300
 
@@ -40,7 +37,7 @@ let cache: Promise<Post[]> | null = null
 function load(): Promise<Post[]> {
   cache ??= fetch('/api/substack')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((items: Omit<Post, 'kind' | 'tag'>[]) => [...localPosts, ...items.map((i) => ({ ...i, kind: 'article' as const, tag: SUBSTACK_TAG }))])
+    .then((items: Omit<Post, 'kind' | 'tag'>[]) => items.map((i) => ({ ...i, kind: 'article' as const, tag: SUBSTACK_TAG })))
     .catch((e) => {
       cache = null
       throw e
@@ -51,18 +48,21 @@ function load(): Promise<Post[]> {
 export type FeedState = { posts: Post[] | null; error: boolean }
 
 export function useFeed(): FeedState {
-  const [state, setState] = useState<FeedState>({ posts: null, error: false })
+  const [state, setState] = useState<{ posts: Post[] | null; error: boolean }>({ posts: null, error: false })
+  // Posts written in the admin; an empty group/id would merge them, so derive one from the position.
+  const local = useContent().posts.map((p, i) => ({ ...p, id: p.id || `local-${i}`, group: p.group || -(i + 1) }))
   useEffect(() => {
     let live = true
     load().then(
       (posts) => live && setState({ posts, error: false }),
-      () => live && setState({ posts: localPosts.length ? localPosts : null, error: true }),
+      () => live && setState({ posts: null, error: true }),
     )
     return () => {
       live = false
     }
   }, [])
-  return state
+  const posts = state.posts ? [...local, ...state.posts] : state.error && local.length ? local : null
+  return { posts, error: state.error }
 }
 
 // One post per article: the version in the visitor's language, else the original.

@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { Download } from '../components/Icons'
-import { EMAIL, education, experience, languages, passions, projects, skillGroups, socials, tools, type Entry } from '../content'
+import { EMAIL, type Entry } from '../content'
+import { useContent } from '../store'
 import { LANGS, useLang, useT } from '../i18n'
 
 // CV generated from the site data, laid out like the PDF template (sidebar + main). Printed to PDF by the browser.
 export default function Cv() {
+  const { education, experience, languages, passions, projects, skillGroups, socials, tools } = useContent()
   const t = useT()
   const lang = useLang()
   const c = t.cv

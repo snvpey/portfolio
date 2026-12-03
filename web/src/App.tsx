@@ -12,6 +12,8 @@ import Perso from './pages/Perso'
 import Article from './pages/Article'
 import Legal from './pages/Legal'
 import Cv from './pages/Cv'
+import Admin from './pages/Admin'
+import AdminBar from './components/Admin'
 import { useMeta } from './meta'
 
 const Languages = lazy(() => import('./pages/Languages'))
@@ -47,6 +49,7 @@ function Layout() {
           <a href="https://substack.com/@snvpey" target="_blank" rel="noreferrer">Substack</a>
         </nav>
       </footer>
+      <AdminBar />
     </>
   )
 }
@@ -73,6 +76,7 @@ export default function App() {
         <Route path="perso" element={<Perso />} />
         <Route path="perso/:id" element={<Article />} />
         <Route path="legal" element={<Legal />} />
+        <Route path="admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

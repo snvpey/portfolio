@@ -1,11 +1,13 @@
 import { motion } from 'motion/react'
 import PageHead from '../components/PageHead'
-import { education, experience, skillGroups, tools, type Entry } from '../content'
+import type { Entry } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
 export default function Skills() {
+  const { education, experience, skillGroups, tools } = useContent()
   const t = useT()
   const lang = useLang()
 

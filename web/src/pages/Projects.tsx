@@ -4,7 +4,8 @@ import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { ArrowUpRight, Close, Plus } from '../components/Icons'
 import PageHead from '../components/PageHead'
 import AppIcon from '../components/AppIcon'
-import { projects, type Project } from '../content'
+import type { Project } from '../content'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 const FILTERS = ['all', 'perso', 'uni', 'client'] as const
@@ -12,6 +13,7 @@ type Filter = (typeof FILTERS)[number]
 const spring = { type: 'spring', visualDuration: 0.45, bounce: 0.12 } as const
 
 export default function Projects() {
+  const { projects } = useContent()
   const t = useT()
   const lang = useLang()
   const [params, setParams] = useSearchParams()
