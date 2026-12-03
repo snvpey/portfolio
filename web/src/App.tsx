@@ -1,14 +1,17 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useParams } from 'react-router'
 import Nav from './components/Nav'
 import Warp from './components/Warp'
 import Home from './pages/Home'
-import Placeholder from './pages/Placeholder'
 import Projects from './pages/Projects'
 import Skills from './pages/Skills'
 import Contact from './pages/Contact'
 import Engagements from './pages/Engagements'
 import NotFound from './pages/NotFound'
+import Perso from './pages/Perso'
+import Article from './pages/Article'
+
+const Languages = lazy(() => import('./pages/Languages'))
 import { isLang, preferredLang, useT } from './i18n'
 
 const YEAR = new Date().getFullYear()
@@ -52,9 +55,16 @@ export default function App() {
         <Route path="skills" element={<Skills />} />
         <Route path="contact" element={<Contact />} />
         <Route path="engagements" element={<Engagements />} />
-        {(['languages', 'perso'] as const).map((p) => (
-          <Route key={p} path={p} element={<Placeholder page={p} />} />
-        ))}
+        <Route
+          path="languages"
+          element={
+            <Suspense fallback={<main className="page" />}>
+              <Languages />
+            </Suspense>
+          }
+        />
+        <Route path="perso" element={<Perso />} />
+        <Route path="perso/:id" element={<Article />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
