@@ -224,7 +224,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vpn',
-    name: 'öonvpn',
+    name: 'SNVPN',
     kind: 'perso',
     desc: l('Projet de VPN. Détails à venir.', 'VPN-Projekt. Details folgen.', 'VPN project. Details coming soon.'),
     stack: [],
