@@ -26,3 +26,19 @@ export const Close = () => (
     <path d="m6 6 12 12M18 6 6 18" />
   </svg>
 )
+
+export const Plus = () => (
+  <svg {...base}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+)
+export const Check = () => (
+  <svg {...base}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+)
+export const Copy = () => (
+  <svg {...base}>
+    <path d="M8 8h11v11H8zM16 8V5H5v11h3" />
+  </svg>
+)

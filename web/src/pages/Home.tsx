@@ -3,9 +3,11 @@ import { motion } from 'motion/react'
 import BackgroundPaths from '../components/BackgroundPaths'
 import ParticleOrb from '../components/ParticleOrb'
 import Typewriter from '../components/Typewriter'
-import { ArrowRight, ArrowUpRight, Download } from '../components/Icons'
+import { ArrowRight, Download } from '../components/Icons'
 import { projects } from '../content'
 import { useLang, useT } from '../i18n'
+
+const MotionLink = motion.create(Link)
 
 const reveal = {
   hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
@@ -24,7 +26,7 @@ const Orbit = ({ seed }: { seed: number }) => (
 export default function Home() {
   const t = useT()
   const lang = useLang()
-  const [big, ...side] = projects
+  const [big, ...side] = projects.filter((p) => p.featured)
 
   return (
     <main>
@@ -76,7 +78,7 @@ export default function Home() {
           </Link>
         </div>
         <motion.div className="featured" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} transition={{ staggerChildren: 0.12 }}>
-          <motion.a href={big.url} target="_blank" rel="noreferrer" className="project project--big" variants={reveal}>
+          <MotionLink to={`/${lang}/projects?p=${big.slug}`} className="project project--big" variants={reveal}>
             <Orbit seed={2} />
             <h3 className="project__name">{big.name}</h3>
             <p className="project__desc">{big.desc[lang]}</p>
@@ -85,13 +87,13 @@ export default function Home() {
                 <span key={s}>{s}</span>
               ))}
             </p>
-          </motion.a>
+          </MotionLink>
           <div className="featured__side">
             {side.map((p, i) => (
-              <motion.a key={p.slug} href={p.url} target="_blank" rel="noreferrer" className="project" variants={reveal}>
+              <MotionLink key={p.slug} to={`/${lang}/projects?p=${p.slug}`} className="project" variants={reveal}>
                 <Orbit seed={i} />
                 <h3 className="project__name">
-                  {p.name} <ArrowUpRight />
+                  {p.name}
                 </h3>
                 <p className="project__desc">{p.desc[lang]}</p>
                 <p className="stack label">
@@ -99,7 +101,7 @@ export default function Home() {
                     <span key={s}>{s}</span>
                   ))}
                 </p>
-              </motion.a>
+              </MotionLink>
             ))}
           </div>
         </motion.div>
