@@ -186,15 +186,15 @@
     "semantic_hash": ""
   },
   "web/src/content.ts": {
-    "mtime": 1796315706.9041133,
-    "seen": 1796315707.5420065,
-    "ast_hash": "edf822870b2bd88479af9797584caf72",
+    "mtime": 1796315707.7041132,
+    "seen": 1796315708.3490589,
+    "ast_hash": "e7052d17c1339674950ccadafb3e91af",
     "semantic_hash": ""
   },
   "web/src/i18n.ts": {
-    "mtime": 1796315706.9041133,
-    "seen": 1796315707.5420082,
-    "ast_hash": "66910d42b99d420e74162fda20bb4288",
+    "mtime": 1796315707.7041132,
+    "seen": 1796315708.3490615,
+    "ast_hash": "7e0c5b35217d1d9f19bbfac7d53f1a22",
     "semantic_hash": ""
   },
   "web/src/pages/Home.tsx": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "web/src/meta.ts": {
-    "mtime": 1796315706.9041133,
-    "seen": 1796315707.542011,
-    "ast_hash": "99ee5c0a7b9f974fd248601552f2af77",
+    "mtime": 1796315707.7041132,
+    "seen": 1796315708.3490639,
+    "ast_hash": "d1bc33160416c120a19532d955c653f7",
     "semantic_hash": ""
   },
   "web/src/pages/Article.tsx": {
