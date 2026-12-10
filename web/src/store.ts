@@ -13,6 +13,8 @@ export const SEED = {
   causes: seed.causes,
   passions: seed.passions,
   languages: seed.languages,
+  journal: seed.journal,
+  companies: seed.companies,
   posts: [] as Post[],
   settings: { showPolitics: true },
 }
@@ -30,6 +32,8 @@ export const KEY_LABELS: Record<Key, string> = {
   causes: 'Cagnottes',
   passions: 'Passions',
   languages: 'Langues',
+  journal: 'Journal (films, livres…)',
+  companies: 'Entreprises',
   posts: 'Posts perso',
   settings: 'Réglages',
 }

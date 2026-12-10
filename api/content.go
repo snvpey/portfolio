@@ -16,7 +16,7 @@ import (
 // table means the site uses the seed values compiled into web/src/content.ts.
 var contentKeys = map[string]bool{
 	"projects": true, "skillGroups": true, "tools": true, "experience": true, "education": true,
-	"socials": true, "causes": true, "passions": true, "languages": true, "posts": true, "settings": true,
+	"socials": true, "causes": true, "journal": true, "companies": true, "passions": true, "languages": true, "posts": true, "settings": true,
 }
 
 type store interface {

@@ -404,3 +404,244 @@ export const languages: Language[] = [
     partial: ['196'],
   },
 ]
+
+// Life feed (Perso page): films, series, books, plays and events. Order = display order (newest first).
+export type JournalKind = 'film' | 'serie' | 'livre' | 'theatre' | 'event'
+export type JournalItem = {
+  kind: JournalKind
+  politique?: boolean // follows the "show politics" toggle
+  title: string
+  by: string // director, author, company, place
+  when?: string // shown as is: release year, event date
+  note: L
+  image?: string
+  link?: string
+}
+const wm = (file: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=900`
+const tmdb = (path: string) => `https://image.tmdb.org/t/p/w500/${path}`
+export const journal: JournalItem[] = [
+  {
+    kind: 'film',
+    title: 'Barça Zou',
+    by: 'Paul Nouhet',
+    when: '2026',
+    note: l(
+      'Quatre skateurs de dix-huit ans partent à Barcelone pour leurs premières vacances entre potes.',
+      'Vier achtzehnjährige Skater fahren für ihren ersten Urlaub unter Freunden nach Barcelona.',
+      'Four eighteen-year-old skaters head to Barcelona for their first holiday together.',
+    ),
+    image: tmdb('azYGOnT0gP0GDjoZIIM3nK6PHmf.jpg'),
+    link: 'https://www.mk2.com/film/barca-zou',
+  },
+  {
+    kind: 'livre',
+    title: 'L’Orestie',
+    by: 'Eschyle',
+    when: '458 av. J.-C.',
+    note: l(
+      'La seule trilogie tragique grecque conservée : du meurtre d’Agamemnon au premier tribunal d’Athènes.',
+      'Die einzige erhaltene griechische Tragödientrilogie: vom Mord an Agamemnon bis zum ersten Gericht Athens.',
+      'The only surviving Greek tragic trilogy: from Agamemnon’s murder to Athens’ first court.',
+    ),
+    image: wm('Orestes_Pursued_by_the_Furies_by_William-Adolphe_Bouguereau_(1862)_-_Google_Art_Project.jpg'),
+  },
+  {
+    kind: 'livre',
+    title: 'Médée',
+    by: 'Euripide',
+    when: '431 av. J.-C.',
+    note: l(
+      'Abandonnée par Jason, Médée choisit la vengeance la plus terrible.',
+      'Von Jason verlassen, wählt Medea die schrecklichste Rache.',
+      'Abandoned by Jason, Medea chooses the most terrible revenge.',
+    ),
+    image: wm('Alfons_Mucha_-_Medea.jpg'),
+  },
+  {
+    kind: 'livre',
+    title: 'La Naissance de la tragédie',
+    by: 'Friedrich Nietzsche',
+    when: '1872',
+    note: l(
+      'L’apollinien et le dionysiaque : la tragédie grecque comme rencontre de deux forces.',
+      'Das Apollinische und das Dionysische: die griechische Tragödie als Begegnung zweier Kräfte.',
+      'The Apollonian and the Dionysian: Greek tragedy as the meeting of two forces.',
+    ),
+    image: wm('Bonaventura-genelli-bacchus-unter-den-musen.jpg'),
+  },
+  {
+    kind: 'livre',
+    title: 'Die Kulturindustrie',
+    by: 'Theodor W. Adorno, Max Horkheimer',
+    when: '1944',
+    note: l(
+      'Le chapitre de la Dialectique de la Raison sur la culture produite en série.',
+      'Das Kapitel der Dialektik der Aufklärung über die in Serie produzierte Kultur.',
+      'The chapter of Dialectic of Enlightenment on mass-produced culture.',
+    ),
+    image: 'https://upload.wikimedia.org/wikipedia/en/7/78/Dialectic_of_Enlightenment_%28German_edition%29.jpg',
+  },
+  {
+    kind: 'livre',
+    title: 'Ils ne savent pas ce qu’ils font',
+    by: 'Slavoj Žižek',
+    when: '1991',
+    note: l(
+      'Žižek relit Hegel et Lacan pour penser l’idéologie et la jouissance.',
+      'Žižek liest Hegel und Lacan neu, um Ideologie und Genießen zu denken.',
+      'Žižek rereads Hegel and Lacan to think through ideology and enjoyment.',
+    ),
+    image: wm('Slavoj_Žižek_2015_(closeup).jpg'),
+  },
+  {
+    kind: 'livre',
+    title: 'Mythes perses',
+    by: 'Vesta Sarkhosh Curtis',
+    when: 'Points Sagesses',
+    note: l(
+      'Dieux, héros et créatures de la Perse ancienne, de Mithra au Simorgh.',
+      'Götter, Helden und Wesen des alten Persien, von Mithra bis zum Simurgh.',
+      'Gods, heroes and creatures of ancient Persia, from Mithra to the Simurgh.',
+    ),
+    link: 'https://www.fnac.com/a1017390/Vesta-Sarkhosh-Curtis-Mythes-perses',
+  },
+  {
+    kind: 'livre',
+    title: 'Mythes de la Mésopotamie',
+    by: 'Henrietta McCall',
+    when: 'Points Sagesses',
+    note: l(
+      'Les récits révélés par le déchiffrement du cunéiforme, dont l’épopée de Gilgamesh.',
+      'Die Erzählungen, die die Entzifferung der Keilschrift enthüllte, darunter das Gilgamesch-Epos.',
+      'The stories revealed by deciphering cuneiform, including the Epic of Gilgamesh.',
+    ),
+    link: 'https://www.fnac.com/a1025721/Henrietta-Mccall-Mythes-de-la-Mesopotamie',
+  },
+  {
+    kind: 'theatre',
+    title: 'Mythes en thérapie',
+    by: 'Laurette Théâtre, Paris',
+    when: '2026',
+    note: l(
+      'Comédie absurde : des figures célèbres, de Jeanne d’Arc au Petit Prince, passent chez le psy.',
+      'Absurde Komödie: berühmte Figuren, von Jeanne d’Arc bis zum Kleinen Prinzen, beim Psychiater.',
+      'Absurd comedy: famous figures, from Joan of Arc to the Little Prince, see a psychiatrist.',
+    ),
+    image: 'https://lirp.cdn-website.com/65947dc0/dms3rep/multi/opt/mythes-en-therapie_PM-1920w.jpg',
+    link: 'https://www.laurette-theatre.fr/mythes-en-therapie',
+  },
+  {
+    kind: 'film',
+    title: 'L’Odyssée',
+    by: 'Christopher Nolan',
+    when: '2026',
+    note: l(
+      'Le retour d’Ulysse vers Ithaque après la guerre de Troie, filmé en IMAX.',
+      'Odysseus’ Heimkehr nach Ithaka nach dem Trojanischen Krieg, gedreht in IMAX.',
+      'Odysseus’ journey home to Ithaca after the Trojan War, shot in IMAX.',
+    ),
+    image: tmdb('5rhTDKUhPYvpdQIijFIs5VoWsON.jpg'),
+    link: 'https://www.themoviedb.org/movie/1368337',
+  },
+  {
+    kind: 'film',
+    title: 'La Bataille de Gaulle, partie 1 : L’Âge de fer',
+    by: 'Antonin Baudry',
+    when: '2026',
+    note: l(
+      'Juin 1940 : un général presque inconnu refuse l’armistice et part pour Londres.',
+      'Juni 1940: Ein fast unbekannter General lehnt den Waffenstillstand ab und geht nach London.',
+      'June 1940: an almost unknown general refuses the armistice and leaves for London.',
+    ),
+    image: tmdb('ylXQDz9eAQuC785UQaz5wum2GSe.jpg'),
+    link: 'https://www.themoviedb.org/movie/1165366',
+  },
+  {
+    kind: 'serie',
+    title: 'Avatar: Seven Havens',
+    by: 'Michael Dante DiMartino, Bryan Konietzko',
+    when: '2026',
+    note: l(
+      'Après Korra, une jeune maîtresse de la terre découvre qu’elle est le nouvel Avatar, dans un monde brisé.',
+      'Nach Korra entdeckt eine junge Erdbändigerin in einer zerbrochenen Welt, dass sie der neue Avatar ist.',
+      'After Korra, a young Earthbender in a shattered world discovers she is the new Avatar.',
+    ),
+    image: tmdb('u62d0BPqsdv2TUDifcMmoePbHPL.jpg'),
+    link: 'https://www.themoviedb.org/tv/284833',
+  },
+  {
+    kind: 'event',
+    politique: true,
+    title: 'Meeting du NPA-Révolutionnaires',
+    by: 'Espace Charenton, Paris',
+    when: '28.11.2026',
+    note: l(
+      'Meeting de campagne avec Selma Labib, candidate, et Gaël Quirante, porte-parole.',
+      'Wahlkampfveranstaltung mit der Kandidatin Selma Labib und dem Sprecher Gaël Quirante.',
+      'Campaign rally with candidate Selma Labib and spokesperson Gaël Quirante.',
+    ),
+    image: 'https://npa-revolutionnaires.org/wp-content/uploads/2026/09/260914_meetign-29nov-1920x1080_2-1024x576.png',
+    link: 'https://npa-revolutionnaires.org/articles/28-novembre-a-paris-meeting-de-campagne-du-npa-revolutionnaires',
+  },
+  {
+    kind: 'event',
+    title: 'Musée de l’Orangerie',
+    by: 'Paris',
+    note: l(
+      'Les Nymphéas de Monet, dans les deux salles ovales pensées pour eux.',
+      'Monets Seerosen, in den beiden ovalen Sälen, die für sie entworfen wurden.',
+      'Monet’s Water Lilies, in the two oval rooms designed for them.',
+    ),
+    image: wm('Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg'),
+    link: 'https://www.musee-orangerie.fr',
+  },
+  {
+    kind: 'theatre',
+    title: 'Enfants du siècle',
+    by: 'D’après Musset, mise en scène Jean-Pierre Garnier',
+    when: '04.2026',
+    note: l(
+      'Une traversée du théâtre de Musset sur le malaise d’une jeunesse désabusée.',
+      'Eine Reise durch Mussets Theater über das Unbehagen einer desillusionierten Jugend.',
+      'A journey through Musset’s plays on the malaise of a disillusioned youth.',
+    ),
+    image: 'https://100ecs.fr/wp-content/uploads/2026/03/Affiche-Enfants-du-siecle-Musset-Garnier-TTE-avril-2026-A4-scaled.jpg',
+    link: 'https://100ecs.fr/enfants-du-siecle/',
+  },
+  {
+    kind: 'theatre',
+    title: 'Iphigénie à Aulis',
+    by: 'Euripide · Festival de Glyfada',
+    when: '25.07.2026',
+    note: l(
+      'Agamemnon doit sacrifier sa fille pour que la flotte grecque parte pour Troie.',
+      'Agamemnon soll seine Tochter opfern, damit die griechische Flotte nach Troja segeln kann.',
+      'Agamemnon must sacrifice his daughter so the Greek fleet can sail for Troy.',
+    ),
+    image: wm('Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg'),
+    link: 'https://www.facebook.com/MunicipalityofGlyfada/posts/1406305428266755/',
+  },
+]
+
+// Companies Alexis follows (Skills page).
+export type Company = { name: string; url: string; body: L }
+export const companies: Company[] = [
+  {
+    name: 'ESA',
+    url: 'https://www.esa.int',
+    body: l(
+      'L’Agence spatiale européenne : lanceurs, observation de la Terre, exploration du système solaire.',
+      'Die Europäische Weltraumorganisation: Trägerraketen, Erdbeobachtung, Erforschung des Sonnensystems.',
+      'The European Space Agency: launchers, Earth observation, exploration of the solar system.',
+    ),
+  },
+  {
+    name: 'Deltatre',
+    url: 'https://www.deltatre.com',
+    body: l(
+      'Données, graphismes et plateformes de streaming pour les grandes compétitions sportives.',
+      'Daten, Grafiken und Streaming-Plattformen für große Sportwettbewerbe.',
+      'Data, graphics and streaming platforms for major sports competitions.',
+    ),
+  },
+]
