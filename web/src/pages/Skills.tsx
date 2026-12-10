@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import PageHead from '../components/PageHead'
+import { ArrowUpRight } from '../components/Icons'
 import type { Entry } from '../content'
 import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
@@ -7,7 +8,7 @@ import { useLang, useT } from '../i18n'
 const ease = [0.16, 1, 0.3, 1] as const
 
 export default function Skills() {
-  const { education, experience, skillGroups, tools } = useContent()
+  const { companies, education, experience, skillGroups, tools } = useContent()
   const t = useT()
   const lang = useLang()
 
@@ -61,6 +62,34 @@ export default function Skills() {
 
       <Timeline id="experience" title={t.skillsPage.experience} items={experience} />
       <Timeline id="education" title={t.skillsPage.education} items={education} />
+
+      {companies.length > 0 && (
+        <section className="block" aria-labelledby="companies">
+          <h2 id="companies" className="block__title">
+            {t.skillsPage.companies}
+          </h2>
+          <div className="companies">
+            {companies.map((c, i) => (
+              <motion.a
+                key={c.name}
+                className="company"
+                href={c.url}
+                target="_blank"
+                rel="noreferrer"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease }}
+              >
+                <span className="company__name">
+                  {c.name} <ArrowUpRight />
+                </span>
+                <span className="company__body">{c.body[lang]}</span>
+              </motion.a>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   )
 }

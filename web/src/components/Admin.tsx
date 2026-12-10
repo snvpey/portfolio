@@ -8,9 +8,9 @@ import { KEY_LABELS, SEED, isSaved, logout, reset, save, useAdmin, useContent, t
 const PAGE_KEYS: Record<string, Key[]> = {
   '': ['projects'],
   projects: ['projects'],
-  skills: ['skillGroups', 'tools', 'experience', 'education'],
+  skills: ['skillGroups', 'tools', 'experience', 'education', 'companies'],
   languages: ['languages'],
-  perso: ['posts', 'settings'],
+  perso: ['journal', 'posts', 'settings'],
   engagements: ['causes', 'passions', 'settings'],
   contact: ['socials'],
 }
@@ -18,11 +18,11 @@ const PAGE_KEYS: Record<string, Key[]> = {
 const FIELD_LABELS: Record<string, string> = {
   slug: 'Identifiant (URL)', name: 'Nom', kind: 'Type', featured: 'Mis en avant sur l’accueil', desc: 'Description',
   stack: 'Stack', url: 'Lien code', live: 'Lien site', team: 'Équipe', chapters: 'Chapitres', title: 'Titre', body: 'Texte',
-  items: 'Éléments', level: 'Niveau (1 à 5)', when: 'Dates', place: 'Lieu', label: 'Libellé', href: 'Lien',
+  items: 'Éléments', level: 'Niveau (1 à 5)', when: 'Date ou année', place: 'Lieu', label: 'Libellé', href: 'Lien',
   code: 'Code', speakers: 'Locuteurs (millions)', focus: 'Centre du globe', full: 'Pays (langue officielle)',
   partial: 'Pays (langue parlée)', showPolitics: 'Afficher la politique', id: 'Identifiant', group: 'Groupe (même nombre = traductions)',
   lang: 'Langue', original: 'Version originale', tag: 'Tag', subtitle: 'Sous-titre', paragraphs: 'Paragraphes',
-  image: 'Image (URL)', date: 'Date (AAAA-MM-JJ)', link: 'Lien externe',
+  image: 'Image (URL)', by: 'Par (réalisateur, auteur, lieu)', note: 'Une ligne', politique: 'Politique (masqué si la politique est cachée)', date: 'Date (AAAA-MM-JJ)', link: 'Lien externe',
 }
 
 const ENUMS: Record<string, string[]> = {
@@ -30,6 +30,7 @@ const ENUMS: Record<string, string[]> = {
   'posts.kind': ['article', 'note', 'event', 'reco', 'critique'],
   'posts.tag': ['culture', 'pensees', 'politique'],
   'posts.lang': ['fr', 'de', 'en'],
+  'journal.kind': ['film', 'serie', 'livre', 'theatre', 'event'],
 }
 
 const POST_SHAPE = {

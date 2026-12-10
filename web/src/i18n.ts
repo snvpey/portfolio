@@ -47,6 +47,7 @@ const dict = {
       tools: 'Outils',
       experience: 'Expérience',
       education: 'Formation',
+      companies: 'Entreprises qui m’intéressent',
       level: 'sur 5',
     },
     contactPage: {
@@ -83,6 +84,9 @@ const dict = {
     persoPage: {
       intro: 'Pensées, culture, événements, critiques. Mes articles Substack arrivent ici tout seuls.',
       tags: { all: 'Tout', culture: 'Art & culture', pensees: 'Pensées', politique: 'Politique' },
+      journal: { film: 'Film', serie: 'Série', livre: 'Livre', theatre: 'Théâtre', event: 'Événement' },
+      journalFilters: { film: 'Films', serie: 'Séries', livre: 'Livres', theatre: 'Théâtre', event: 'Événements' },
+      see: 'Voir',
       kinds: { article: 'Article', note: 'Note', event: 'Événement', reco: 'Reco', critique: 'Critique' },
       more: 'Lire la suite',
       onSubstack: 'Lire sur Substack',
@@ -146,6 +150,7 @@ const dict = {
       tools: 'Tools',
       experience: 'Erfahrung',
       education: 'Ausbildung',
+      companies: 'Unternehmen, die mich interessieren',
       level: 'von 5',
     },
     contactPage: {
@@ -182,6 +187,9 @@ const dict = {
     persoPage: {
       intro: 'Gedanken, Kultur, Veranstaltungen, Kritiken. Meine Substack-Artikel landen automatisch hier.',
       tags: { all: 'Alles', culture: 'Kunst & Kultur', pensees: 'Gedanken', politique: 'Politik' },
+      journal: { film: 'Film', serie: 'Serie', livre: 'Buch', theatre: 'Theater', event: 'Veranstaltung' },
+      journalFilters: { film: 'Filme', serie: 'Serien', livre: 'Bücher', theatre: 'Theater', event: 'Veranstaltungen' },
+      see: 'Ansehen',
       kinds: { article: 'Artikel', note: 'Notiz', event: 'Veranstaltung', reco: 'Empfehlung', critique: 'Kritik' },
       more: 'Weiterlesen',
       onSubstack: 'Auf Substack lesen',
@@ -245,6 +253,7 @@ const dict = {
       tools: 'Tools',
       experience: 'Experience',
       education: 'Education',
+      companies: 'Companies I follow',
       level: 'out of 5',
     },
     contactPage: {
@@ -281,6 +290,9 @@ const dict = {
     persoPage: {
       intro: 'Thoughts, culture, events, reviews. My Substack articles land here on their own.',
       tags: { all: 'All', culture: 'Art & culture', pensees: 'Thoughts', politique: 'Politics' },
+      journal: { film: 'Film', serie: 'Series', livre: 'Book', theatre: 'Theatre', event: 'Event' },
+      journalFilters: { film: 'Films', serie: 'Series', livre: 'Books', theatre: 'Theatre', event: 'Events' },
+      see: 'See',
       kinds: { article: 'Article', note: 'Note', event: 'Event', reco: 'Pick', critique: 'Review' },
       more: 'Read more',
       onSubstack: 'Read on Substack',
