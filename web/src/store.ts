@@ -50,7 +50,14 @@ const subscribe = (f: () => void) => {
   return () => subs.delete(f)
 }
 
-const apply = (saved: Partial<Data>) => set({ saved, data: { ...SEED, ...saved } })
+// Projects added to the seed after the admin saved the list are appended, so new ones show up.
+// shortcut: a seed project deleted in the admin comes back; hide it by editing instead.
+const withNewProjects = (saved: Partial<Data>): Partial<Data> => {
+  if (!saved.projects) return saved
+  const have = new Set(saved.projects.map((p) => p.slug))
+  return { ...saved, projects: [...saved.projects, ...SEED.projects.filter((p) => !have.has(p.slug))] }
+}
+const apply = (saved: Partial<Data>) => set({ saved, data: { ...SEED, ...withNewProjects(saved) } })
 
 let started = false
 function start() {

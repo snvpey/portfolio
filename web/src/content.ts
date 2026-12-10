@@ -223,6 +223,43 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'snvdash',
+    name: 'SNVDash',
+    kind: 'perso',
+    desc: l(
+      'Dashboard perso pour suivre tous mes projets au même endroit : santé des serveurs, bases de données, secrets et notes.',
+      'Persönliches Dashboard, um alle meine Projekte an einem Ort zu verfolgen: Serverstatus, Datenbanken, Secrets und Notizen.',
+      'Personal dashboard to follow all my projects in one place: server health, databases, secrets and notes.',
+    ),
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind', 'Vercel'],
+    chapters: [
+      {
+        title: l('La surveillance', 'Die Überwachung', 'Monitoring'),
+        body: l(
+          "Vérification des URL, des bases Postgres, des déploiements Render et des domaines Resend toutes les minutes, avec 30 jours d'historique. Un clic crée un ping UptimeRobot qui alerte par e-mail et garde un serveur gratuit éveillé.",
+          'Prüfung von URLs, Postgres-Datenbanken, Render-Deployments und Resend-Domains jede Minute, mit 30 Tagen Verlauf. Ein Klick legt einen UptimeRobot-Ping an, der per E-Mail warnt und einen kostenlosen Server wach hält.',
+          'Checks URLs, Postgres databases, Render deployments and Resend domains every minute, with 30 days of history. One click creates an UptimeRobot ping that alerts by email and keeps a free server awake.',
+        ),
+      },
+      {
+        title: l('La base de données', 'Die Datenbank', 'The database'),
+        body: l(
+          'Une vue proche du dashboard Supabase : taille, connexions, cache, tables, requêtes coûteuses et indicateurs perso en SQL. Chaque connexion est en lecture seule, avec un timeout de 8 s.',
+          'Eine Ansicht nah am Supabase-Dashboard: Größe, Verbindungen, Cache, Tabellen, teure Abfragen und eigene SQL-Kennzahlen. Jede Verbindung ist schreibgeschützt, mit 8 s Timeout.',
+          'A view close to the Supabase dashboard: size, connections, cache, tables, costly queries and custom SQL metrics. Every connection is read-only, with an 8 s timeout.',
+        ),
+      },
+      {
+        title: l('La sécurité', 'Die Sicherheit', 'Security'),
+        body: l(
+          "Connexion GitHub réservée à mon compte, RLS sur toutes les tables, aucune clé service_role. Les .env et mots de passe de test sont chiffrés en AES-256-GCM avant d'arriver en base, et chaque secret affiché est journalisé.",
+          'GitHub-Login nur für mein Konto, RLS auf allen Tabellen, kein service_role-Schlüssel. .env-Dateien und Testpasswörter werden vor dem Speichern mit AES-256-GCM verschlüsselt, und jedes angezeigte Secret wird protokolliert.',
+          'GitHub login limited to my account, RLS on every table, no service_role key. .env files and test passwords are encrypted with AES-256-GCM before reaching the database, and every secret shown is logged.',
+        ),
+      },
+    ],
+  },
+  {
     slug: 'vpn',
     name: 'SNVPN',
     kind: 'perso',
