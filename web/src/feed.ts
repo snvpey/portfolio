@@ -21,6 +21,15 @@ export type Post = {
 
 // shortcut: Substack imports get one default tag until the admin can retag them (PORT-27/29).
 const SUBSTACK_TAG: Tag = 'pensees'
+// Political Substack articles (slug of every translation): they follow the "show politics" toggle.
+const POLITICAL = new Set([
+  'die-schule-abschaffen',
+  'francais-abolir-lecole',
+  'english-abolish-school',
+  'das-leben-jenseits-des-kapitalismus',
+  'la-vie-au-dela-du-capitalisme-reponse',
+  'life-beyond-capitalism-a-reply-to',
+])
 
 export const TRUNCATE = 300
 
@@ -37,7 +46,7 @@ let cache: Promise<Post[]> | null = null
 function load(): Promise<Post[]> {
   cache ??= fetch('/api/substack')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((items: Omit<Post, 'kind' | 'tag'>[]) => items.map((i) => ({ ...i, kind: 'article' as const, tag: SUBSTACK_TAG })))
+    .then((items: Omit<Post, 'kind' | 'tag'>[]) => items.map((i) => ({ ...i, kind: 'article' as const, tag: POLITICAL.has(i.id) ? ('politique' as const) : SUBSTACK_TAG })))
     .catch((e) => {
       cache = null
       throw e
