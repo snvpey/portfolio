@@ -22,8 +22,8 @@ export default function Perso() {
   const SHOW_POLITICS = settings.showPolitics
   const [filter, setFilter] = useState<Filter>('all')
   const life = journal.filter((j) => SHOW_POLITICS || !j.politique)
-  const filters: Filter[] = ['all', ...KINDS.filter((k) => life.some((j) => j.kind === k)), 'pensees', ...(SHOW_POLITICS ? (['politique'] as const) : [])]
   const articles = (posts ? forLang(posts, lang) : []).filter((p) => SHOW_POLITICS || p.tag !== 'politique')
+  const filters: Filter[] = ['all', ...KINDS.filter((k) => life.some((j) => j.kind === k)), ...(error || articles.some((p) => p.tag !== 'politique') ? (['pensees'] as const) : []), ...(SHOW_POLITICS ? (['politique'] as const) : [])]
   const label = (f: Filter) => (f === 'all' ? pp.tags.all : f in pp.journalFilters ? pp.journalFilters[f as JournalKind] : pp.tags[f as Tag])
   const keep = (e: Entry) => {
     if (filter === 'all') return true

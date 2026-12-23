@@ -3,6 +3,7 @@ import { motion, useScroll } from 'motion/react'
 import NotFound from './NotFound'
 import { ArrowRight, ArrowUpRight } from '../components/Icons'
 import { readingMinutes, useFeed } from '../feed'
+import { useContent } from '../store'
 import { useLang, useT } from '../i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -13,11 +14,12 @@ export default function Article() {
   const pp = t.persoPage
   const { id } = useParams()
   const { posts, error } = useFeed()
+  const { showPolitics } = useContent().settings
   const { scrollYProgress } = useScroll()
 
   if (!posts) return <main className="page">{error && <p className="page__note">{pp.error}</p>}</main>
   const p = posts.find((x) => x.id === id)
-  if (!p) return <NotFound />
+  if (!p || (p.tag === 'politique' && !showPolitics)) return <NotFound />
   const others = posts.filter((x) => x.group === p.group && x.id !== p.id)
   const date = new Date(p.date).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })
 

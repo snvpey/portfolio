@@ -16,7 +16,7 @@ export const SEED = {
   journal: seed.journal,
   companies: seed.companies,
   posts: [] as Post[],
-  settings: { showPolitics: true },
+  settings: { showPolitics: false },
 }
 export type Data = typeof SEED
 export type Key = keyof Data
